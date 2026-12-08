@@ -1,6 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import omar from '@/assets/owners/omar-el-deek.jpg';
-import micheleFabio from '@/assets/owners/michele-and-fabio.jpg';
 import andrea from '@/assets/owners/andrea-fioriti.jpg';
 import peach from '@/assets/owners/peach.jpg';
 import galih from '@/assets/owners/galih.jpg';
@@ -31,15 +30,6 @@ export const testimonials: Testimonial[] = [
     source: 'client',
     avatar: omar,
     caseStudy: 'cosi-bar-ristorante',
-  },
-  {
-    quote:
-      'Since the beginning of our partnership, we’ve witnessed a significant uptick in phone inquiries, table bookings, and delivery requests.',
-    name: 'Michele & Fabio',
-    detail: 'Owners, 48h Pizza e Gnocchi Bar',
-    source: 'client',
-    avatar: micheleFabio,
-    caseStudy: '48h-pizza-e-gnocchi-bar',
   },
   {
     quote:

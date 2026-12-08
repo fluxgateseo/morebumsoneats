@@ -8,6 +8,7 @@ import ServicesGrid from '@/components/sections/ServicesGrid.astro';
 import Process from '@/components/sections/Process.astro';
 import Testimonials from '@/components/sections/Testimonials.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
+import LeadHook from '@/components/sections/LeadHook.astro';
 import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
 
 const jsonLd = graph(organizationSchema(), websiteSchema());
@@ -19,6 +20,7 @@ const jsonLd = graph(organizationSchema(), websiteSchema());
 >
   <Hero />
   <PressStrip />
+  <LeadHook />
   <AboutIntro />
   <StatsBento />
   <ServicesGrid />
