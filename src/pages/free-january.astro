@@ -1,0 +1,218 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { images } from '@/data/images';
+import { breadcrumbSchema, faqSchema, graph, webPageSchema } from '@/lib/schema';
+
+const description =
+  'January on us: Google Ads for Australian restaurants, live within days. Prepay February and January’s service fee is free. Not happy? February refunded. 5 spots, closes 31 December 2026.';
+
+const offerFaqs = [
+  {
+    question: 'Why do I pay February up front if January is free?',
+    answer:
+      'It reserves one of the 5 spots and means we only set up restaurants that are ready to start. If January doesn’t deliver for you, you get February back in full, so the risk stays with us.',
+  },
+  {
+    question: 'Will I really be at the top of Google?',
+    answer:
+      'Google Ads show above the normal results, so your ads can appear at the top for the searches we target from the first week. Exact position depends on Google’s auction, your budget and your ad quality, which is why we track every call and booking and adjust the campaigns every week.',
+  },
+  {
+    question: 'How much is the monthly fee?',
+    answer:
+      'It depends on how many locations and campaigns you need. We agree a fixed monthly fee on the call, in writing, before you pay anything.',
+  },
+  {
+    question: 'How much should I spend on ads?',
+    answer:
+      'You decide. Before we start we estimate searches and cost per click for your cuisine and suburb and suggest a daily budget tied to the bookings you want. The spend goes straight to Google on your own card, never through us.',
+  },
+  {
+    question: 'Is this SEO?',
+    answer:
+      'No. This offer is Google Ads only, because ads put you in front of hungry locals now, while SEO takes months. If you want SEO later, we can talk about it separately.',
+  },
+  {
+    question: 'We’re closed for part of January. Does it still work?',
+    answer:
+      'Yes. Tell us your dates on the call and we pause the ads while you’re closed, so you only pay for days you can take bookings.',
+  },
+];
+
+const terms = [
+  { icon: 'calendar', title: 'You pay up front', text: 'February’s service fee, agreed on the call before you pay anything.' },
+  { icon: 'sparkle', title: 'January', text: 'Service fee free: setup and a full month of campaign management.' },
+  { icon: 'check', title: 'Not happy?', text: 'Tell us by 31 January 2027 and we refund February’s fee in full.' },
+  { icon: 'search', title: 'Ad spend', text: 'Not included. You pay Google directly, on your own card, in an account in your name that you keep.' },
+  { icon: 'utensils', title: '5 restaurants only', text: 'We set up every campaign by hand. Sign up by 31 December 2026, or earlier if the spots go.' },
+  { icon: 'arrow-right', title: 'No lock-in', text: 'After February it’s month to month. Cancel any time with notice before your next month.' },
+] as const;
+
+const steps = [
+  { title: 'Book a call', text: '30 minutes. We look at the searches you’re missing, agree the plan and confirm your monthly fee. No payment on the call.' },
+  { title: 'Prepay February', text: 'Reserve your spot and send your menu, photos and logo. We create the Google Ads account in your name, or use yours.' },
+  { title: 'Live within days', text: 'Campaigns for the dishes, occasions and suburbs people search, live as soon as Google approves the ads. Every call and booking tracked.' },
+  { title: 'Review January', text: 'At the end of January we show you the calls and bookings the ads brought in. Happy? February goes ahead. Not happy? February refunded.' },
+];
+
+const jsonLd = graph(
+  webPageSchema('WebPage', { name: 'January on us: Google Ads for restaurants', path: '/free-january/', description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'January on us', path: '/free-january/' },
+  ]),
+  faqSchema(offerFaqs),
+);
+---
+
+<BaseLayout title="January on Us: Google Ads for Restaurants" description={description} ogImage={images.terrace.id} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Summer offer · 5 restaurants · closes 31 December 2026"
+    title="Top of Google this summer. <span>January on us.</span>"
+    lead="We put your restaurant at the top of Google with Google Ads, live within days, so locals looking for a table find you first. Prepay February and January’s fee is free. Not happy with January? We refund February in full."
+    tone="tomato"
+  >
+    <Button href="/booking/" withArrow>Claim a spot</Button>
+  </PageHero>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <SectionHeading eyebrow="Why Google Ads" title="Hungry locals search now. <em>Be the first name they see.</em>" />
+      <div class="why" data-reveal>
+        <p class="lead">
+          When someone types “restaurants near me” or “best pizza in your suburb”, the ads sit above everything else. SEO can take months to move
+          you up. Google Ads put you there from the first week, for the searches that bring bookings, and you can see exactly what every dollar
+          brought in.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="terms-title">
+    <div class="container">
+      <SectionHeading eyebrow="The terms, plainly" title="No <em>fine print</em>" />
+      <ul role="list" class="terms" data-reveal>
+        {
+          terms.map((t) => (
+            <li class="term">
+              <span class="term__icon" aria-hidden="true">
+                <Icon name={t.icon} size={22} />
+              </span>
+              <div>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="container">
+      <SectionHeading eyebrow="How it works" title="From call to live ads in <em>four steps</em>" />
+      <ol class="steps" data-reveal>
+        {
+          steps.map((s, i) => (
+            <li class="step">
+              <span class="step__num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <FaqList items={offerFaqs} />
+  <CtaBanner title="Make January free" text="Book a 30-minute call. We’ll show you the searches you’re missing and exactly what we’d run in January. No payment on the call." />
+</BaseLayout>
+
+<style>
+  .why {
+    max-width: 52rem;
+  }
+  .terms {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+  .term {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-md);
+    align-items: start;
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .term__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: var(--c-lime);
+    color: var(--c-ink, #111);
+  }
+  .term h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+  }
+  .term p {
+    margin: 0;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    background: var(--c-sky);
+  }
+  .step__num {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #fff;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+  }
+  .step h3 {
+    margin: 0 0 0.35rem;
+    color: var(--c-ink);
+  }
+  .step p {
+    margin: 0;
+    color: var(--c-ink);
+  }
+  @media (max-width: 960px) {
+    .terms,
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 620px) {
+    .terms,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
