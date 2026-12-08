@@ -10,6 +10,13 @@ import andrea from '@/assets/owners/andrea-fioriti.jpg';
 import cafeNateBarista from '@/assets/owners/cafe-nate-barista.jpg';
 import vaporettoRoom from '@/assets/owners/vaporetto-dining-room.jpg';
 import cucinettaPasta from '@/assets/owners/cucinetta-fettuccine.jpg';
+import lorenzoTron from '@/assets/owners/lorenzo-tron-shop225.jpg';
+import caminettoPasta from '@/assets/owners/il-caminetto-spaghetti.jpg';
+import panzaPienaTable from '@/assets/owners/panza-piena-long-table.jpg';
+import prontoCrew from '@/assets/owners/pronto478-crew.jpg';
+import gamberoPizza from '@/assets/owners/il-gambero-pizza.jpg';
+
+const SFR = 'https://seoforestaurants.com/case-studies/';
 
 interface Story {
   slug: string;
@@ -21,9 +28,63 @@ interface Story {
   name: string;
   detail: string;
   focus?: string;
+  /** Full write-up elsewhere (opens in a new tab) when there is no local case study page. */
+  href?: string;
 }
 
 const stories: Story[] = [
+  {
+    slug: 'shop-225',
+    href: `${SFR}shop-225-pascoe-vale-south/`,
+    photo: lorenzoTron,
+    alt: 'Lorenzo Tron, co-founder of Shop 225, outside the pizzeria',
+    value: '225K+',
+    label: 'Website visits in 12 months',
+    name: 'Lorenzo Tron',
+    detail: 'Co-founder of Shop 225',
+    focus: '50% 25%',
+  },
+  {
+    slug: 'il-caminetto',
+    href: `${SFR}il-caminetto-moonee-ponds/`,
+    photo: caminettoPasta,
+    alt: 'Spaghetti with clams at Il Caminetto',
+    value: '+638%',
+    label: 'Visits from Google Ads',
+    name: 'Il Caminetto',
+    detail: 'Moonee Ponds, Melbourne',
+  },
+  {
+    slug: 'panza-piena',
+    href: `${SFR}panza-piena-catering-melbourne/`,
+    photo: panzaPienaTable,
+    alt: 'Guests at a long table event catered by Panza Piena',
+    value: '800+',
+    label: 'Leads in 12 months',
+    name: 'Panza Piena',
+    detail: 'Italian catering, Melbourne',
+    focus: '50% 40%',
+  },
+  {
+    slug: 'pronto478',
+    href: `${SFR}pronto478-bentleigh/`,
+    photo: prontoCrew,
+    alt: 'The Pronto478 crew in the kitchen',
+    value: '+910%',
+    label: 'Visibility at launch',
+    name: 'Pronto478',
+    detail: 'Bentleigh, Melbourne',
+  },
+  {
+    slug: 'il-gambero',
+    href: `${SFR}il-gambero-carlton/`,
+    photo: gamberoPizza,
+    alt: 'Pizza and share plates at Il Gambero',
+    value: '17,500',
+    label: 'Clicks from Google',
+    name: 'Il Gambero',
+    detail: 'Carlton, Melbourne',
+  },
   {
     slug: 'cosi-bar-ristorante',
     photo: omar,
@@ -85,7 +146,7 @@ const loop = [...stories, ...stories];
           const hidden = i >= stories.length;
           return (
             <li class="owner" aria-hidden={hidden ? 'true' : undefined}>
-              <a href={`/case-studies/${story.slug}/`} tabindex={hidden ? -1 : undefined} class="owner__link">
+              <a href={story.href ?? `/case-studies/${story.slug}/`} target={story.href ? '_blank' : undefined} rel={story.href ? 'noopener' : undefined} tabindex={hidden ? -1 : undefined} class="owner__link">
                 <Image
                   src={story.photo}
                   alt={hidden ? '' : story.alt}
@@ -135,7 +196,7 @@ const loop = [...stories, ...stories];
     gap: var(--gap);
     width: max-content;
     padding-block: var(--space-sm);
-    animation: owners-scroll 60s linear infinite;
+    animation: owners-scroll 100s linear infinite;
   }
 
   .owners:hover .owners__track,
