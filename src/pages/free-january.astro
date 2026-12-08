@@ -7,6 +7,11 @@ import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import { images } from '@/data/images';
+import ContactForm from '@/components/forms/ContactForm.astro';
+import { site } from '@/config/site';
+
+const waNumber = site.contact.whatsapp;
+const waLink = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent('Hi Andrea, I saw the January offer. Can you tell me more?')}` : '';
 import { breadcrumbSchema, faqSchema, graph, webPageSchema } from '@/lib/schema';
 
 const description =
@@ -78,7 +83,7 @@ const jsonLd = graph(
     lead="We put your restaurant at the top of Google with Google Ads, live within days, so locals looking for a table find you first. Prepay February and January’s fee is free. Not happy with January? We refund February in full."
     tone="tomato"
   >
-    <Button href="/booking/" withArrow>Claim a spot</Button>
+    <Button href="#claim" withArrow>Claim a spot</Button>
   </PageHero>
 
   <section class="section" aria-labelledby="why-title">
@@ -132,11 +137,56 @@ const jsonLd = graph(
     </div>
   </section>
 
+  <section class="section" id="claim" aria-labelledby="claim-title">
+    <div class="container claim">
+      <div class="claim__intro" data-reveal>
+        <SectionHeading eyebrow="Claim a spot" title="Tell us about <em>your restaurant</em>" />
+        <p class="lead">Leave your details and we’ll call you back within one business day. Or book a call straight away.</p>
+        <div class="claim__actions">
+          <Button href="/booking/" withArrow>Book a 30-minute call</Button>
+          {waLink && (
+            <a class="wa-btn" href={waLink} target="_blank" rel="noopener" data-track="offer-page">Chat on WhatsApp</a>
+          )}
+        </div>
+      </div>
+      <div class="claim__form" data-reveal style="--reveal-delay: 0.1s">
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
   <FaqList items={offerFaqs} />
   <CtaBanner title="Make January free" text="Book a 30-minute call. We’ll show you the searches you’re missing and exactly what we’d run in January. No payment on the call." />
 </BaseLayout>
 
 <style>
+  .claim {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+  .claim__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    background: #25d366;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media (max-width: 860px) {
+    .claim {
+      grid-template-columns: 1fr;
+    }
+  }
   .why {
     max-width: 52rem;
   }

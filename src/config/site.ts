@@ -15,6 +15,12 @@ export const site = {
   themeColor: '#1466F5',
   contact: {
     email: 'hello@morebumsonseats.com',
+    /** Australian WhatsApp number in international format, digits only (e.g. 61400000000). Empty hides the buttons. */
+    whatsapp: '',
+  },
+  tracking: {
+    /** Google Tag Manager container. GA4 (G-GNZS8JENC8) and the Meta pixel are configured inside GTM. */
+    gtmId: '',
   },
   forms: {
     /**

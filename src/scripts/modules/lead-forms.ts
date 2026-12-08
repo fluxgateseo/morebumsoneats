@@ -1,3 +1,4 @@
+import { track } from './tracking';
 /**
  * Submit `[data-lead-form]` forms to FormSubmit's JSON endpoint and show
  * inline feedback. Without JS the forms post normally and FormSubmit
@@ -44,6 +45,7 @@ export function initLeadForms(): void {
 
         if (response.ok && String(result.success) === 'true') {
           setStatus(MESSAGES.success);
+          track('generate_lead', { form_id: form.id || form.dataset.formName || 'contact', page_path: location.pathname });
           form.reset();
         } else {
           console.warn('[lead-form]', result.message);
