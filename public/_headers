@@ -15,3 +15,6 @@
 
 /favicon.png
   Cache-Control: public, max-age=604800
+
+/brand/*
+  Access-Control-Allow-Origin: *
