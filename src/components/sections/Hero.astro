@@ -17,7 +17,7 @@ import { site } from '@/config/site';
       nights into fully booked evenings.
     </p>
     <div class="hero__actions">
-      <Button href={`mailto:${site.contact.email}`} variant="glass">Email us</Button>
+      <Button href={site.contact.phoneHref} variant="glass" data-track="home-hero">Call {site.contact.phone}</Button>
       <Button href="/booking/" withArrow>Book a free session</Button>
     </div>
   </div>

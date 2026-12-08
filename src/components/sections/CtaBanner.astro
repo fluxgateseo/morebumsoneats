@@ -24,10 +24,10 @@ const {
         <p>{text}</p>
         <div class="cta__actions">
           <Button href="/booking/" variant="ink" withArrow>Book a free session</Button>
-          <Button href={`mailto:${site.contact.email}`} variant="outline">Email us</Button>
+          <Button href={site.contact.phoneHref} variant="outline" data-track="cta-banner">Call {site.contact.phone}</Button>
         </div>
         <p class="cta__email">
-          Or write to <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          Or write to <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · WhatsApp <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener" data-track="cta-banner">{site.contact.phone}</a>
         </p>
       </div>
       <div class="cta__art">

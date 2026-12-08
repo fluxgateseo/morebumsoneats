@@ -17,6 +17,7 @@ export function initTracking(): void {
     const href = link.getAttribute('href') || '';
     if (/wa\.me|api\.whatsapp\.com/.test(href)) track('whatsapp_click', { link_location: link.dataset.track || 'page' });
     else if (/\/booking\/?/.test(href) || /tidycal\.com/.test(href)) track('booking_click', { link_text: link.textContent?.trim().slice(0, 60) });
+    else if (href.startsWith('tel:')) track('phone_click', { link_location: link.dataset.track || 'page' });
     else if (href.startsWith('mailto:')) track('email_click');
   });
 }

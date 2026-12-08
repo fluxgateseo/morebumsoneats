@@ -62,7 +62,8 @@ const jsonLd = graph(
             <span class="detail__icon" aria-hidden="true"><Icon name="mail" /></span>
             <div>
               <h3>Email us at</h3>
-              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+              <a href={site.contact.phoneHref} data-track="booking">{site.contact.phone}</a> · <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener" data-track="booking">WhatsApp</a>
             </div>
           </li>
         </ul>

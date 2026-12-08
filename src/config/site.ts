@@ -16,11 +16,14 @@ export const site = {
   contact: {
     email: 'hello@morebumsonseats.com',
     /** Australian WhatsApp number in international format, digits only (e.g. 61400000000). Empty hides the buttons. */
-    whatsapp: '',
+    whatsapp: '61424987759',
+    /** Phone shown on the site (display) and used in tel: links. */
+    phone: '+61 424 987 759',
+    phoneHref: 'tel:+61424987759',
   },
   tracking: {
     /** Google Tag Manager container. GA4 (G-GNZS8JENC8) and the Meta pixel are configured inside GTM. */
-    gtmId: '',
+    gtmId: 'GTM-MFRQGVC5',
   },
   forms: {
     /**

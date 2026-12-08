@@ -84,6 +84,7 @@ const jsonLd = graph(
     tone="tomato"
   >
     <Button href="#claim" withArrow>Claim a spot</Button>
+    {waLink && <a class="wa-btn" href={waLink} target="_blank" rel="noopener" data-track="offer-hero">WhatsApp us</a>}
   </PageHero>
 
   <section class="section" aria-labelledby="why-title">
@@ -144,6 +145,7 @@ const jsonLd = graph(
         <p class="lead">Leave your details and we’ll call you back within one business day. Or book a call straight away.</p>
         <div class="claim__actions">
           <Button href="/booking/" withArrow>Book a 30-minute call</Button>
+          <Button href={site.contact.phoneHref} variant="outline" data-track="offer-page">Call {site.contact.phone}</Button>
           {waLink && (
             <a class="wa-btn" href={waLink} target="_blank" rel="noopener" data-track="offer-page">Chat on WhatsApp</a>
           )}

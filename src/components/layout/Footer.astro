@@ -47,6 +47,7 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__title">Contact</h2>
         <address class="stack" style="--stack-gap: 0.4rem">
           <a href={`mailto:${site.contact.email}`} class="site-footer__link">{site.contact.email}</a>
+          <a href={site.contact.phoneHref} class="site-footer__link" data-track="footer">{site.contact.phone}</a>
         </address>
       </div>
 
