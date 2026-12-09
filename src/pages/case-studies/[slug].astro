@@ -9,6 +9,7 @@ import Icon from '@/components/ui/Icon.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import { site } from '@/config/site';
 import { caseStudies, type CaseStudy } from '@/data/case-studies';
+import { caseStudyDetails } from '@/data/case-study-details';
 import { breadcrumbSchema, graph } from '@/lib/schema';
 
 export const getStaticPaths = (() =>
@@ -24,6 +25,7 @@ const [revenue, calls] = study.metrics;
 const description = `${study.name} (${study.location}): +${calls.value} phone calls & bookings and +${revenue.value} revenue with local SEO, a rebrand and a new website.`;
 const related = caseStudies.filter((s) => s.slug !== study.slug).slice(0, 3);
 const metricTones = ['sky', 'lime', 'tomato'];
+const detail = caseStudyDetails[study.slug];
 
 const ogImage = await getImage({ src: study.image, width: 1200, format: 'jpg' });
 
@@ -121,6 +123,55 @@ const jsonLd = graph(
           <p class="story__text">{study.results}</p>
         </article>
       </div>
+
+      {
+        detail && (
+          <div class="full" aria-labelledby="full-title">
+            <h2 id="full-title" class="full__title">The full story</h2>
+            <p class="full__lead">{detail.venue}</p>
+
+            <h3>Where {study.name} started</h3>
+            {detail.starting.map((para) => <p>{para}</p>)}
+
+            <h3>What we did</h3>
+            <ol class="full__steps">
+              {
+                detail.approach.map((step) => (
+                  <li>
+                    <strong>{step.title}.</strong> {step.text}
+                  </li>
+                ))
+              }
+            </ol>
+
+            <h3>The results in detail</h3>
+            <dl class="full__results">
+              {
+                study.metrics.map((metric, i) => (
+                  <div>
+                    <dt>
+                      +{metric.value} <span>{metric.label.toLowerCase()}</span>
+                    </dt>
+                    <dd>{detail.resultsDetail[i]}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+
+            <h3>What your venue can take from this</h3>
+            <ul role="list" class="full__lessons">
+              {
+                detail.lessons.map((lesson) => (
+                  <li>
+                    <span class="tick" aria-hidden="true"><Icon name="check" size={14} /></span>
+                    {lesson}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        )
+      }
 
       <figure class="quote" data-reveal>
         <blockquote><p>“{study.quote}”</p></blockquote>
@@ -368,5 +419,61 @@ const jsonLd = graph(
     .related__grid {
       grid-template-columns: 1fr;
     }
+  }
+
+  .full {
+    max-width: 46rem;
+    margin: clamp(2.5rem, 6vw, 4rem) auto;
+  }
+  .full__title {
+    margin: 0 0 var(--space-md);
+  }
+  .full__lead {
+    font-size: var(--fs-lg, 1.2rem);
+    font-weight: 600;
+  }
+  .full h3 {
+    margin: var(--space-lg) 0 var(--space-sm);
+  }
+  .full p,
+  .full li,
+  .full dd {
+    color: var(--c-ink-soft);
+  }
+  .full__steps {
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 1.25rem;
+  }
+  .full__steps strong {
+    color: var(--c-ink);
+  }
+  .full__results {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+  }
+  .full__results dt {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--c-ink);
+  }
+  .full__results dt span {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .full__results dd {
+    margin: 0.25rem 0 0;
+  }
+  .full__lessons {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .full__lessons li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
   }
 </style>
