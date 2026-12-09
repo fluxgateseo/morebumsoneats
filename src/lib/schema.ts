@@ -25,7 +25,7 @@ export function organizationSchema(): JsonLd {
     image: unsplashUrl(site.defaultOgImage, { width: 1200, height: 630, format: 'jpg' }),
     email: site.contact.email,
     knowsAbout: ['Restaurant marketing', 'Hospitality marketing', 'Local SEO', 'Social media marketing'],
-    sameAs: Object.values(site.social),
+    sameAs: [...new Set(site.social.map((s) => s.href))],
   };
 }
 

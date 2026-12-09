@@ -33,12 +33,16 @@ export const site = {
      */
     recipient: 'seoforestaurants@gmail.com',
   },
-  social: {
-    facebook: 'https://facebook.com/',
-    instagram: 'https://instagram.com/',
-    x: 'https://x.com/',
-    tiktok: 'https://tiktok.com/',
-  },
+  social: [
+    { network: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/morebumsonseats' },
+    { network: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595766891027' },
+    { network: 'facebook', name: 'Facebook (second page)', href: 'https://www.facebook.com/profile.php?id=61596863782971' },
+    { network: 'tiktok', name: 'TikTok', href: 'https://www.tiktok.com/@morebumsonseats' },
+    { network: 'x', name: 'X', href: 'https://x.com/morebumsonseats' },
+    { network: 'threads', name: 'Threads', href: 'https://www.threads.com/@morebumsonseats' },
+    { network: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/@MoreBumsOnSeats' },
+    { network: 'pinterest', name: 'Pinterest', href: 'https://au.pinterest.com/morebumsonseats/' },
+  ],
   defaultOgImage: 'photo-1414235077428-338989a2e8c0',
 } as const;
 

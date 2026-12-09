@@ -5,12 +5,7 @@ import NewsletterForm from '@/components/forms/NewsletterForm.astro';
 import { site } from '@/config/site';
 import { legalNav, mainNav } from '@/data/navigation';
 
-const socials: { name: string; icon: IconName; href: string }[] = [
-  { name: 'Facebook', icon: 'facebook', href: site.social.facebook },
-  { name: 'Instagram', icon: 'instagram', href: site.social.instagram },
-  { name: 'X', icon: 'x', href: site.social.x },
-  { name: 'TikTok', icon: 'tiktok', href: site.social.tiktok },
-];
+const socials = site.social.map((s) => ({ name: s.name, href: s.href, icon: s.network as IconName }));
 
 const year = new Date().getFullYear();
 ---
@@ -123,6 +118,7 @@ const year = new Date().getFullYear();
 
   .socials {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-xs);
   }
 
