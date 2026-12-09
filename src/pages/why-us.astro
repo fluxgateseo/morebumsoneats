@@ -13,7 +13,7 @@ import { differentiators, stats } from '@/data/why-us';
 import { breadcrumbSchema, graph, organizationSchema, webPageSchema } from '@/lib/schema';
 
 const description =
-  'Why restaurants choose More Bums on Seats: hospitality-only specialists, a dedicated senior strategist, ethical local SEO and transparent reporting tied to bookings and revenue.';
+  'Why restaurants choose More Bums on Seats: hospitality-only specialists, a senior strategist and clear reporting tied to bookings and revenue.';
 
 const jsonLd = graph(
   webPageSchema('WebPage', { name: 'Why choose More Bums on Seats', path: '/why-us/', description }),
@@ -29,7 +29,7 @@ const cardTones = ['var(--c-sky-100)', 'var(--c-lime)', 'var(--c-pink)', 'var(--
 const featured = caseStudies.slice(0, 3);
 ---
 
-<BaseLayout title="Why Us" description={description} ogImage={images.fineDining.id} jsonLd={jsonLd}>
+<BaseLayout title="Why Restaurants Choose Us" description={description} ogImage={images.fineDining.id} jsonLd={jsonLd}>
   <PageHero
     eyebrow="Why Us"
     title="Why restaurants <span>choose us</span>"

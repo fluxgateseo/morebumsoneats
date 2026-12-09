@@ -24,6 +24,16 @@ export function organizationSchema(): JsonLd {
     logo: absolute('/logo.png'),
     image: unsplashUrl(site.defaultOgImage, { width: 1200, height: 630, format: 'jpg' }),
     email: site.contact.email,
+    telephone: site.contact.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '12 Yeneda St',
+      addressLocality: 'Balwyn North',
+      addressRegion: 'VIC',
+      postalCode: '3104',
+      addressCountry: 'AU',
+    },
+    areaServed: { '@type': 'Country', name: 'Australia' },
     knowsAbout: ['Restaurant marketing', 'Hospitality marketing', 'Local SEO', 'Social media marketing'],
     sameAs: [...new Set(site.social.map((s) => s.href))],
   };

@@ -15,7 +15,7 @@ const waLink = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent('
 import { breadcrumbSchema, faqSchema, graph, webPageSchema } from '@/lib/schema';
 
 const description =
-  'January on us: Google Ads for Australian restaurants, live within days. Prepay February and January’s service fee is free. Not happy? February refunded. 5 spots, closes 31 December 2026.';
+  'Google Ads for Australian restaurants, live within days. Prepay February and January’s fee is free; not happy, February refunded. Closes 31 December 2026.';
 
 const offerFaqs = [
   {
@@ -76,7 +76,7 @@ const jsonLd = graph(
 );
 ---
 
-<BaseLayout title="January on Us: Google Ads for Restaurants" description={description} ogImage={images.terrace.id} jsonLd={jsonLd}>
+<BaseLayout title="January on Us: Restaurant Google Ads" description={description} noindex ogImage={images.terrace.id} jsonLd={jsonLd}>
   <PageHero
     eyebrow="Summer offer · 5 restaurants · closes 31 December 2026"
     title="Top of Google this summer. <span>January on us.</span>"

@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const EXCLUDED_FROM_SITEMAP = ['/404', '/thank-you'];
+const EXCLUDED_FROM_SITEMAP = ['/404', '/thank-you', '/free-january'];
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
