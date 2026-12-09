@@ -8,6 +8,10 @@ import { site } from '@/config/site';
 import { images } from '@/data/images';
 import { breadcrumbSchema, graph, organizationSchema, webPageSchema } from '@/lib/schema';
 
+const waHref = site.contact.whatsapp
+  ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hi Andrea, I found More Bums on Seats online. Can you tell me more?')}`
+  : '';
+
 const description =
   'Get in touch with More Bums on Seats. Book a free restaurant marketing audit and find out how to bring more diners through your doors.';
 
@@ -32,12 +36,29 @@ const jsonLd = graph(
   <section class="section" aria-label="Contact form and details">
     <div class="container contact">
       <div class="contact__form" data-reveal>
-        <h2 class="contact__title">Get in touch</h2>
-        <p class="text-muted">We usually reply within one working day.</p>
+        <p class="eyebrow">Free marketing audit</p>
+        <h2 class="contact__title">Quiet nights? Let’s fill them.</h2>
+        <p class="text-muted">
+          Tell us about your venue and we’ll come back within one working day with a free audit: how locals find you
+          today and the quickest wins to fill more tables.
+        </p>
         <ContactForm />
       </div>
 
       <aside class="contact__aside" data-reveal style="--reveal-delay: 0.1s">
+        {
+          waHref && (
+            <div class="card card--wa">
+              <h2 class="card__title">Rather just chat?</h2>
+              <p>Message Andrea on WhatsApp. It’s the fastest way to reach us.</p>
+              <a href={waHref} class="wa-btn" target="_blank" rel="noopener" data-track="contact-page">
+                <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm5.9 15.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+                Chat on WhatsApp
+              </a>
+              <a href={site.contact.phoneHref} class="card__link" data-track="contact-page">Or call {site.contact.phone}</a>
+            </div>
+          )
+        }
         <div class="card card--lime">
           <h2 class="card__title">Prefer email?</h2>
           <p>Drop us a line and tell us about your venue.</p>
@@ -133,5 +154,31 @@ const jsonLd = graph(
     .contact {
       grid-template-columns: 1fr;
     }
+  }
+
+  .card--wa {
+    display: grid;
+    gap: var(--space-md);
+    padding: clamp(1.5rem, 3vw, 2rem);
+    background: var(--c-ink);
+    color: #fff;
+  }
+  .card--wa .card__link {
+    color: #fff;
+  }
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.3rem;
+    border-radius: 999px;
+    background: #25d366;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .wa-btn:hover {
+    filter: brightness(1.05);
   }
 </style>
