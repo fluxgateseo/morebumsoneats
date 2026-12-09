@@ -4,6 +4,7 @@
  * https://formsubmit.co/#advanced-features
  */
 import { thankYouUrl } from '@/lib/forms';
+import { site } from '@/config/site';
 
 export interface Props {
   subject: string;
@@ -17,6 +18,7 @@ const { subject, id } = Astro.props;
 <input type="hidden" name="_subject" value={subject} />
 <input type="hidden" name="_template" value="table" />
 <input type="hidden" name="_captcha" value="false" />
+{site.forms.cc && <input type="hidden" name="_cc" value={site.forms.cc} />}
 <input type="hidden" name="_next" value={thankYouUrl} />
 <div class="hp" aria-hidden="true">
   <label for={`${id}-honey`}>Leave this field empty</label>

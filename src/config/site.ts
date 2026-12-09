@@ -32,6 +32,8 @@ export const site = {
      * FormSubmit emails you, so the real address isn't visible in the HTML.
      */
     recipient: 'seoforestaurants@gmail.com',
+    /** Also notified of every submission (FormSubmit `_cc`). */
+    cc: 'andrea@seoforestaurants.com',
   },
   social: [
     { network: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/morebumsonseats' },
