@@ -35,8 +35,7 @@ export const site = {
   },
   social: [
     { network: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/morebumsonseats' },
-    { network: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595766891027' },
-    { network: 'facebook', name: 'Facebook (second page)', href: 'https://www.facebook.com/profile.php?id=61596863782971' },
+    { network: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596863782971' },
     { network: 'tiktok', name: 'TikTok', href: 'https://www.tiktok.com/@morebumsonseats' },
     { network: 'x', name: 'X', href: 'https://x.com/morebumsonseats' },
     { network: 'threads', name: 'Threads', href: 'https://www.threads.com/@morebumsonseats' },
