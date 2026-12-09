@@ -60,8 +60,15 @@ must allow any new tracking domain.
   for sending as hello@ from Gmail). MX: mx1/mx2.hostinger.com. Cloudflare
   Email Routing is intentionally off.
 - Hostinger forwarder hello@morebumsonseats.com → andrea@seoforestaurants.com
-  (copies kept), created 9 Dec 2026; needs the confirmation link sent to
-  andrea@ to become active.
+  (copies kept), created and confirmed 9 Dec 2026.
+- Gmail filters in andrea@seoforestaurants.com (9 Dec 2026), because form
+  notifications and Hostinger emails were landing in Spam:
+  1. `{from:formsubmit.co to:hello@morebumsonseats.com deliveredto:hello@morebumsonseats.com}`
+     → never Spam, always important, category Primary.
+  2. `{to:hospitalityuniversityacademy@gmail.com deliveredto:hospitalityuniversityacademy@gmail.com "hospitality club" hospclub_hq}`
+     → never Spam (Hospitality Club / Hospitality University Academy, Teachable).
+- Test submission on 9 Dec 2026 from /contact/ reached seoforestaurants@gmail.com
+  and fired generate_lead.
 - The free Hostinger business email plan for the domain shows an expiry date of
   19 Dec 2026 (auto-renew on).
 
@@ -82,7 +89,7 @@ must allow any new tracking domain.
 
 ## Open items (9 Dec 2026)
 
-1. Confirm the Hostinger forwarder link in andrea@'s inbox.
+1. Check that the _cc copy of form notifications reaches andrea@ (first test landed in Spam before the filter).
 2. Mark generate_lead as a GA4 key event; create Clarity Smart events.
 3. Publish the expanded case studies (branch `draft/case-studies-full-story`)
    after approval.
